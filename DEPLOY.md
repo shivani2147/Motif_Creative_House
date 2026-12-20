@@ -12,6 +12,15 @@ It does not replace the other Nginx sites or publish MongoDB/backend ports.
 - An A record for `motifcreativehouse.blinkoncehub.tech` pointing to the VPS.
 - Inbound TCP ports 80 and 443 allowed by the Hostinger firewall.
 
+On Ubuntu 24.04, install Compose v2 from the standard Ubuntu repository if it
+is missing:
+
+```bash
+apt update
+apt install -y docker-compose-v2
+docker compose version
+```
+
 ## First deployment
 
 Run these commands in an SSH session as root. The app directory is `/opt/motif`.
