@@ -1,0 +1,112 @@
+MOTIF ADMIN PANEL - QUICK GUIDE
+
+Getting started
+- Open http://localhost:3000/admin/login and sign in with your admin credentials.
+- Click Save changes after editing. Check the success message, then refresh
+  the public website to verify.
+- Published switches control whether portfolio items, films, solutions, and
+  case studies appear publicly. Hidden page sections do not appear publicly.
+
+Left panel sections
+
+1. Dashboard
+- View project, media, case study, enquiry, and recent activity summaries.
+- Use New project or Upload media for quick actions.
+
+2. Manage Portfolio
+- Add or edit projects shown on the Work page.
+- Set a cover image/video, details, category, and URL.
+- Turn on Published to show a project on Work.
+- Turn on Feature on homepage to show it in the homepage Featured Work section.
+- Open Work page sections to edit the Work page layout and intro.
+- Use Add Section to insert a new content block, choose a type, fill its fields,
+  and click Apply. Then click Save changes on the page editor to publish it.
+- Drag sections or use the up/down arrows to change their order. Use the eye
+  control to hide/show a section. Essential sections can be hidden but not
+  deleted.
+- The Portfolio gallery section displays published projects. Add or edit those
+  projects in the Projects tab.
+
+Add Section options
+- Brand strip: show client/brand names, with an optional logo for each item.
+- Text & media: add a heading, body text, optional image/video, and button.
+- Services list: add an intro and a list of services; each item can have a
+  title and description.
+- Columns: make a multi-column list. Add a title for each column and put one
+  bullet per line in its text.
+- Process steps: show ordered steps, each with a title and description.
+- Call to action: add a heading, body text, and up to two buttons with links.
+- Statement / quote: show a highlighted statement and supporting text.
+- Image gallery: add a heading and image items; each item can include a title,
+  caption, and image.
+- Page header: add a small label, heading, intro text, optional image/video,
+  and a button.
+- For list-based sections, use Add item to add entries. Use Apply to keep the
+  section edits in the page draft, then Save changes to publish the page.
+
+3. Manage AI Films
+- Videos: add or edit films, choose a category, add a video and thumbnail,
+  then turn on Published.
+- Categories: add or edit the category names used for films.
+- Page sections: edit the AI Films page layout and text.
+
+4. Digital Solutions
+- Add or edit website, app, dashboard, or automation previews.
+- Add images, optional video, screenshots, and a live link.
+- Turn on Published, then save.
+- Use Page sections to edit the page layout and text.
+
+5. Case Studies
+- Add or edit a case study, including its client, challenge, approach,
+  solution, deliverables, results, and media.
+- Turn on Published to show it publicly.
+- Use the PDF action to download a case study PDF.
+- Use Page sections to edit the Case Studies page layout.
+
+6. Home Page
+- Edit the homepage sections, headings, text, buttons, and media.
+- Use the eye control to show or hide a section.
+- Drag sections to reorder them, then save.
+- Choose homepage Featured Work items in Manage Portfolio.
+
+7. About Me
+- Update your introduction, profile image, capabilities, vision, and links.
+- Show, hide, or reorder sections, then save.
+
+8. Contact Details
+- Update business contact details, social links, booking link, and enquiry
+  form options.
+- Save these settings. Edit the Contact page sections below them separately.
+
+9. Enquiries
+- Open an enquiry to read its details, update its status, or add notes.
+- Use Add to CRM to create a client/lead from an enquiry.
+
+10. CRM
+- Add or edit contacts and track them through the sales stages.
+- Set follow-up dates and notes. Use the reminder button to send a reminder
+  when email reminders are configured.
+
+11. Media Library
+- Upload JPG, PNG, or WebP images (up to 20 MB), or MP4/WebM videos
+  (up to 100 MB).
+- Search or filter files; open a file to edit its name/alt text, replace it,
+  copy its URL, or delete it.
+- Uploaded files are stored locally in backend/media_store/.
+
+12. Website Settings
+- Update the site name, tagline, logo, colours, fonts, SEO, navigation labels,
+  portfolio categories, footer, and legal text.
+- Click Save changes to apply settings. Download backup to export site data.
+
+13. Admin Account
+- See the signed-in username and change your password.
+- Choose a strong new password of at least 10 characters; keep it private.
+
+Bottom of the left panel
+- View website opens the public site in a new tab.
+- Logout ends your admin session.
+
+Local setup notes
+- Keep the backend and MongoDB running while using the admin panel.
+- Do not share or commit backend/.env; it contains local configuration.

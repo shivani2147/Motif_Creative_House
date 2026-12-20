@@ -1,0 +1,235 @@
+WEBSITE RECREATION PROMPT — MOTIF
+
+Create a complete, responsive portfolio and content-management website for MOTIF, an AI Creative & Technology Studio founded by Shivani Singh. Reproduce the public website and the private admin portal described below. Treat this as a working product, not a static mockup: navigation, filters, forms, media, editing, authentication, persistence, and publishing controls must work.
+
+PRODUCT AND BRAND
+
+- Brand name: MOTIF.
+- Tagline: “Every Idea Has a Signature.”
+- Positioning: a founder-led AI Creative & Technology Studio combining creative direction, AI-powered visual production, cinematic storytelling, web development, and intelligent automation.
+- Founder: Shivani Singh, AI Creative Technologist & Digital Solutions Specialist.
+- Instagram: @adcraft.ai.creative, linked to https://www.instagram.com/adcraft.ai.creative/.
+- Primary audience: businesses and brands looking for AI films/campaigns, digital products, websites, or automation.
+- Never invent client names, project results, or performance metrics. Clearly identify starter content as sample content and make it editable.
+
+VISUAL DIRECTION
+
+- Build a warm, refined, editorial luxury-studio aesthetic. It should feel cinematic, spacious, architectural, and human—not like a generic SaaS dashboard or a neon “AI” landing page.
+- Public palette: warm ivory #FAF8F5, champagne #F3EFEA, white cards, charcoal #1F1E1D, muted stone text #5C5854, restrained brushed-gold accent #9E7B35, pale gold #C5A869, and fine warm borders #E8E3DC.
+- Admin uses a dark charcoal/near-black fixed sidebar (#181716) with ivory labels, muted secondary text, and gold highlights; the working canvas is pale warm gray/ivory with white cards.
+- Headings use an editorial serif such as Playfair Display; body copy uses a clean sans-serif such as DM Sans; tiny labels, metadata, category labels, and section numbers use IBM Plex Mono.
+- Use large expressive headlines, uppercase letter-spaced eyebrows, thin gold rules, deliberate negative space, asymmetric editorial layouts, subtle borders, rounded corners only where appropriate, and cinematic imagery/video.
+- Public content has a centered max-width layout with generous vertical spacing. Use responsive grids and adapt image/video aspect ratios (16:9, 9:16, and 1:1) without cropping important content.
+- Add restrained fade/slide reveals, subtle card lift and image zoom, and muted looping video previews where specified. Honor reduced-motion preferences.
+- Keep text contrast accessible; provide visible keyboard focus, semantic landmarks, useful alt text, keyboard-operable controls, and responsive mobile layouts.
+
+PUBLIC SITE — SHARED SHELL
+
+- Routes: /, /work, /work/:slug, /ai-films, /digital-solutions, /case-studies, /case-studies/:slug, /about, /contact, /privacy, /terms, and a branded not-found page.
+- A fixed top navigation has the MOTIF wordmark/logo, links for Work, AI Films, Digital Solutions, Case Studies, About, and a prominent “Start a Project” button leading to Contact. Make the header transparent at the top and transition to a warm translucent, blurred ivory header with a fine border after scrolling.
+- On small screens, replace the desktop links with an accessible slide-over menu containing Home, all public navigation links, and Contact.
+- Include a keyboard-accessible “Skip to content” link.
+- Shared footer: charcoal background; large MOTIF signature; tagline and studio description; Explore links; business email and social links; Start a Project link; current-year copyright/founder line; Privacy Policy and Terms links. Read configurable site, contact, navigation, and footer content from website settings.
+- Public pages use SEO title/description and social-sharing settings. Project/case-study pages use their content for page metadata. Privacy and Terms render editable legal text.
+- Display an elegant branded 404 message (“This page has no signature yet.”) and a link back home. Show a clear unavailable state if public content cannot load.
+- Use consistent toast notifications for completed actions and errors where relevant.
+
+HOME PAGE (/)
+
+Render the home page as an ordered set of editable sections. The default order and content are:
+
+1. Full-screen editorial hero: oversized MOTIF wordmark; “Every Idea Has a Signature.” tagline; headline “Where Creative Intelligence Meets Technology.”; supporting text explaining impactful brand experiences through AI creativity, cinematic storytelling, and intelligent digital solutions; “Explore Our Work” and “Start a Project” calls to action. Show a cinematic background poster or muted looping showreel, with visible pause/play and sound controls when video is configured. Add a soft ivory gradient/scrim so text stays readable.
+2. “Trusted by” animated brand strip with NSE, Red Carpet, Raheja, L&T, and Blink Once Photography. Allow brand names or logos; pause the marquee on hover.
+3. Featured Work: heading “Selected films, campaigns & digital builds.”, a grid of up to six projects marked Featured, video-hover previews, category/client/title details, and “View all work”.
+4. Studio introduction: “An AI Creative & Technology Studio with a signature of its own.” Explain that MOTIF brings together creative thinking, AI, visual storytelling, and technology; include an editorial image.
+5. AI Creative Production service feature: cinematic stories made with AI; describe brand films, festival campaigns, product ads, and AI UGC; list AI Brand & Corporate Films, Festival Campaigns, Product Advertisements, AI UGC Ads & AI Avatars, and Cinematic Storytelling; link to AI Films.
+6. Digital Solutions service feature: websites, web apps, and intelligent automation; list Corporate & Brand Websites, Custom Web Applications, CRM & Dashboards, AI Workflows & Automation, and AI Voice-Calling Agents; link to Digital Solutions.
+7. Selected Case Studies: “Inside the work.” with up to three published case-study cards and a link to all case studies.
+8. Creative Process: a contrasting charcoal section with four numbered stages—Discover (understand brand, audience, and outcome), Concept (creative direction, scripts, and technical planning), Create (AI production, design, and development refined in iterations), and Deliver (final assets, launch support, and handover).
+9. Founder preview with Shivani Singh’s portrait, role, short bio, and “Read my story” link.
+10. Dark call-to-action panel: “Have an idea worth signing?”, supporting project invitation, and “Start a Project” link.
+
+Use the real content configured in the site CMS rather than hard-coding editable text. Populate seeded portfolio cards with unmistakably marked sample content until real work is entered.
+
+WORK (/work)
+
+- Intro eyebrow “Work”, title “Selected Work”, and short description of AI films, corporate campaigns, product advertisements, and digital products.
+- Sticky, horizontally scrollable category filters: “All Projects” plus categories configured in settings. Default category set: AI Films, Corporate Campaigns, Festival Campaigns, Product Advertisements, AI UGC Ads, Digital Solutions, Websites & Web Applications.
+- Responsive editorial gallery with variable 16:9, 9:16, and 1:1 project cards. Include category, ordinal number, title, client, cover image, and hover video preview/play indicator.
+- Each card opens /work/:slug. Show a useful empty state when a selected category has no projects.
+- End with a “Let’s create the next one together.” CTA.
+
+PROJECT DETAIL (/work/:slug)
+
+- Provide a return link to all work, category eyebrow, large project title, client and format metadata, and a correctly proportioned main video player or cover image.
+- Show the short description, longer project details (preserving paragraph breaks), optional external project link, and optional additional image/video gallery with captions.
+- Include up to three related published projects. Handle missing/unpublished slugs with a clear not-found-in-collection message and return link.
+- For video, support native controls, inline playback, metadata preload, and prevent download controls where supported.
+
+AI FILMS (/ai-films)
+
+- Cinematic page header: “Stories Beyond Imagination. Crafted with AI.” Explain that brand films, festival campaigns, and product advertisements combine human creativity with AI production; allow cinematic image/video.
+- Services list: AI Festival Campaigns, Corporate Brand Films, Product Advertisements, AI UGC Advertisements, AI Avatar Videos, Cinematic Storytelling, Event Promotional Films, Concept-Based Creative Films, and AI-Powered Visual Experiences.
+- Production process list in order: Concept Development, Creative Direction, Scriptwriting & Storytelling, Visual Development, Storyboarding, AI Video Production, Editing & Post-Production, Final Delivery.
+- Filterable Films Gallery: All plus only categories used by published films. Cards show category/title/description and aspect-aware thumbnails with hover previews. Clicking opens an accessible video modal with title, description, poster, and native playback controls.
+- Closing CTA: “Create Your Next Campaign.” with a Contact link.
+
+DIGITAL SOLUTIONS (/digital-solutions)
+
+- Page header: “Digital Experiences Designed to Work Smarter.” Explain websites, custom web applications, and AI-powered automation for business operations and growth.
+- Three editorial capability columns:
+  - Website Development: Corporate Websites, Business Websites, Portfolio Websites, Landing Pages, Brand Websites.
+  - Web Application Development: Custom Business Applications, CRM Platforms, Internal Management Systems, Workflow Management Systems, Dashboard-Based Applications.
+  - AI & Automation: AI-Powered Workflows, AI Voice-Calling Agents, Business Process Automation, Intelligent Business Solutions, Third-Party Integrations.
+- Published solution previews use a browser-window visual frame, screenshot/image/video, type, title, and description. Clicking opens a detail modal with main media, extra gallery items, and optional external “Visit project” link.
+- Closing CTA: “Discuss Your Digital Project.” with a Contact link.
+
+CASE STUDIES (/case-studies and /case-studies/:slug)
+
+- Index page intro: “The thinking behind the work.” Explain that studies cover selected projects from brief to final deliverables. Show responsive cards with cover, category/client, title, and brief overview.
+- Detail page: return link; category/client eyebrow; large title; cover or feature video; sections for Project Overview, Client Background, The Challenge, Our Approach, Creative / Technical Solution, Final Deliverables, and Results / Outcomes; optional gallery and “Start a Project” CTA.
+- Only display populated content sections and published case studies. Do not fabricate outcomes; support results text only when verified and client-approved. Handle missing/unpublished slugs cleanly.
+
+ABOUT (/about)
+
+- Founder-led editorial portrait layout for Shivani Singh with the heading “Hi, I’m Shivani Singh, an AI Creative Technologist and Digital Solutions Specialist.”
+- Introduce her work creating impactful digital experiences with AI creativity and technology; mention expertise in AI video production, cinematic campaigns, AI UGC ads, AI avatars, websites/web apps, AI automation, AI voice agents, and Meta Ads. If naming past brands, use the configured list (NSE, Red Carpet, Raheja, L&T, Blink Once Photography) without inventing claims.
+- Add capabilities list, “Why I Focus on AI” section describing AI as an aid that expands human creativity and makes innovation practical, a vision statement about empowering businesses through AI-powered creative/digital/automation solutions, and a CTA linking to @adcraft.ai.creative on Instagram.
+
+CONTACT (/contact)
+
+- Editorial header: “Have a Project in Mind? Let’s Create Something Meaningful.” Explain that visitors can share details and expect a response within two business days.
+- Two-column layout: project enquiry form on the left and direct contact details on the right, with a warm panel for email, WhatsApp, Instagram, LinkedIn, and location. Add a dark “Prefer to talk?” booking panel with a meeting scheduler link when configured.
+- Form fields: required Full Name, optional Company Name, required Business Email, optional Phone Number, Service Required select, Estimated Budget select, Expected Timeline select, required Project Description (minimum five characters), and a hidden honeypot field. Populate service/budget/timeline options from Contact Settings.
+- Default service options: AI Film / Advertisement, Corporate Brand Campaign, Festival Campaign, AI UGC / AI Avatar, Website Development, Web Application, AI Automation, AI Voice Agent, Meta Ads, Other.
+- Default budget options: Under ₹50,000; ₹50,000–₹1,50,000; ₹1,50,000–₹5,00,000; ₹5,00,000+; Not sure yet. Default timelines: Within 2 weeks; 2–4 weeks; 1–3 months; Flexible.
+- Submit to the backend, validate required values, show sending state, display an editable success confirmation and “Send another enquiry”, and report errors accessibly. If the form is disabled by the administrator, show an explanation and direct visitors to email/WhatsApp instead.
+- WhatsApp uses a wa.me link made from the configured number; email uses mailto; phone uses tel where appropriate.
+
+LEGAL PAGES
+
+- /privacy renders the editable Privacy Policy; /terms renders editable Terms & Conditions. Use readable typography, proper headings/paragraphs, and page metadata.
+- Default legal text is placeholder copy explaining enquiry data collection/use and content ownership. Clearly keep it editable in admin.
+
+PRIVATE ADMIN PORTAL
+
+- Routes: /admin/login and authenticated /admin, /admin/portfolio, /admin/ai-films, /admin/digital-solutions, /admin/case-studies, /admin/home, /admin/about, /admin/contact, /admin/enquiries, /admin/crm, /admin/media, /admin/settings, /admin/account.
+- Protect every admin route. Unauthenticated users are redirected to the login page, and after successful authentication return them to the originally requested admin path when valid.
+- Login screen: calm, centered ivory “MOTIF / Private studio access” keycard design with owner sign-in icon, username and password fields, submit state, inline authentication error, and “Back to website”. Do not display or hard-code credentials in the UI or generated documentation.
+- Authenticated layout: dark fixed 260px desktop sidebar; mobile left slide-over navigation; sticky ivory header with signed-in username; central responsive content canvas. Sidebar navigation must include Dashboard, Manage Portfolio, Manage AI Films, Digital Solutions, Case Studies, Home Page, About Me, Contact Details, Enquiries, CRM, Media Library, Website Settings, and Admin Account. Include “View website” in a new tab and Logout at the bottom.
+- Show a prominent temporary-password warning until the user changes it. Use clear loading, unavailable, empty, pending, success, and error states. Keep private enquiry/CRM/admin information private.
+
+ADMIN DASHBOARD (/admin)
+
+- Intro title “Dashboard” and description of studio website overview.
+- Quick actions: New project and Upload media.
+- Linked metric cards: Total Projects (including published count), Total Videos, Total Images, Case Studies, New Enquiries (with total count).
+- Two panels: latest enquiries with person/company, service, date and status; recent activity with action, target, and timestamp. Rows/cards navigate to the corresponding management page.
+
+ADMIN PORTFOLIO (/admin/portfolio)
+
+- Tabs: Projects and Work page sections.
+- Projects collection supports create, edit, delete with confirmation, reorder by drag-and-drop or up/down controls, quick Published toggle, and Feature on homepage toggle.
+- Project editor fields: title, client/brand, category, aspect ratio (16:9, 9:16, 1:1), short description, project details, cover/thumbnail, main video, ordered image/video gallery with captions, optional external link, optional auto-generated URL slug, Published, Featured.
+- Only published items appear publicly; featured published items appear on the home page.
+- Work page sections tab opens the visual page-section editor described below.
+
+ADMIN AI FILMS (/admin/ai-films)
+
+- Tabs: Videos, Categories, Page sections.
+- Videos collection supports add/edit/delete/reorder/publish, title, category, aspect ratio, description, campaign video, and thumbnail.
+- Categories collection supports adding/editing/deleting/reordering category names that are used for films.
+- Page sections edits the public AI Films page.
+
+ADMIN DIGITAL SOLUTIONS (/admin/digital-solutions)
+
+- Tabs: Previews and Page sections.
+- Preview CRUD and ordering; fields: title, type (Website, Web Application, Dashboard, AI & Automation), project description, main screenshot, optional video, ordered additional screenshots/gallery, optional live link, and Published toggle.
+- Page sections edits the public Digital Solutions page.
+
+ADMIN CASE STUDIES (/admin/case-studies)
+
+- Tabs: Case studies and Page sections.
+- CRUD, ordering, publish toggle, and PDF download for each study.
+- Fields: title, client, category/industry, optional URL slug, cover, feature video, project overview, client background, challenge, approach, creative/technical solution, final deliverables list, verified results/outcomes, ordered screenshot/image/video gallery, and Published.
+- Page sections edits the public Case Studies index. Detail pages render the corresponding content fields.
+
+ADMIN HOME (/admin/home) AND ABOUT (/admin/about)
+
+- Both use the shared ordered page-section editor, scoped to the Home or About page.
+- Home edits the hero, tagline, headline/body, showreel/poster, CTAs, brand strip, featured work section, studio intro, service features, case-study preview, creative process, founder preview, and closing CTA. Featured projects are selected in Manage Portfolio.
+- About edits portrait/introduction, biography, capabilities, AI philosophy, vision/quote, and Instagram CTA.
+
+SHARED PAGE-SECTION EDITOR
+
+- Used for Home, About, Work, AI Films, Digital Solutions, Case Studies, and Contact page sections.
+- Display ordered section rows with section label/type, visible/hidden state, and an “Essential” marker for required/system sections.
+- Reorder by drag-and-drop or up/down; toggle visibility; edit section in a dialog; add supported section types; delete custom sections with confirmation. Essential sections can be hidden but cannot be deleted.
+- Supported addable types: Brand strip, Text & media, Services list, Columns, Process steps, Call to action, Statement / quote, Image gallery, Page header.
+- Editing supports relevant section eyebrow, heading, subheading, text, image/video media, one or two CTA labels/links, and repeatable items. List items can be added, removed, and reordered; brand/gallery items can have images.
+- Use Apply to place an edit into the current draft. Clearly show unsaved changes. “Save changes” persists the ordered page and publishes it live. “Restore defaults” resets that page layout only, with confirmation; it must not affect projects, media, or enquiries.
+- Collection/gallery widgets render their corresponding published projects, films, solutions, or case studies rather than duplicate editable cards.
+
+ADMIN CONTACT (/admin/contact)
+
+- Edit business email, WhatsApp number with country code, optional phone, location, Instagram URL, LinkedIn URL, and meeting booking URL.
+- Contact-form settings: accept new enquiries, email alerts on new enquiry, daily CRM follow-up reminders, private alert/reminder destination email, visitor success message, service options, budget options, and timeline options.
+- Save contact settings separately from the Contact page section layout. Include a Contact page sections editor below.
+
+ADMIN ENQUIRIES (/admin/enquiries)
+
+- Private searchable list with search across name, company, email, or message and status filter.
+- Status values: New, Contacted, In Discussion, Won, Lost. Use clear status badges.
+- Selecting an enquiry opens a side panel with received date, email/phone actions, company, service, budget, timeline, full project description, status editor, private notes editor/save, Add to CRM action, and delete action with confirmation.
+- Support opening an enquiry directly by its ID query parameter. New enquiries refresh dashboard counts. Never expose enquiry data publicly.
+
+ADMIN CRM (/admin/crm)
+
+- Contact/lead pipeline with stage summary cards for Lead, In Talks, Proposal Sent, Active Client, and Past Client. Show counts and aggregate value, open pipeline value, and follow-ups due.
+- Clicking a stage card filters that stage. Also provide text search across name, company, email, notes and a stage selector.
+- Table/list columns: contact, company/email, stage, deal value in INR, next follow-up, and service. Clearly mark overdue follow-ups.
+- Add/edit contact side panel fields: name, company, stage, email, phone, deal value (₹), next follow-up date, service, source (Website enquiry, Instagram, Referral, LinkedIn, Event, Other), and private notes. Provide mailto/tel shortcuts for saved contacts and delete confirmation.
+- Enquiries can create CRM entries without deleting the original enquiry. Clearly communicate that CRM records are private and never public.
+- Include “Email today’s reminder”; report whether reminders were sent or why they were not. Configure reminders for 8:30am IST and show that behavior in the interface.
+
+ADMIN MEDIA LIBRARY (/admin/media)
+
+- Drag/drop and browse-file upload area; accept JPG, JPEG, PNG, WebP, GIF images up to 20 MB and MP4/WebM video up to 100 MB (ICO may be supported for favicon). Show validation errors and upload progress per file. Optimize large images when supported.
+- Search by filename and filter All files, Images, Videos, Icons. Show responsive thumbnail grid, type, size, and whether each file is in use.
+- Clicking a file opens a detail dialog with preview, file name, dimensions/size/upload date, editable filename and alt text, copyable URL, and list of where the asset is used plus live/draft status.
+- Allow replacing a file everywhere it is used, with progress and success/error feedback. Deleting a used file warns where it is used and requires explicit confirmation to delete anyway; deleting unused assets should also confirm.
+- Provide the same media picker/upload flow in admin content fields so users can choose an existing asset or upload a new one without losing their current edits.
+
+ADMIN WEBSITE SETTINGS (/admin/settings)
+
+- Brand: site name, tagline, optional logo and favicon.
+- Theme: accent/background/text color pickers and editable hex values; heading font options Playfair Display or Lora; body font options DM Sans, Manrope, or Instrument Sans; reset-to-MOTIF-defaults action. Theme changes apply throughout the public site.
+- SEO/social: SEO title, meta description, social sharing image.
+- Navigation labels for Home, Work, AI Films, Digital Solutions, Case Studies, About, Contact.
+- Editable portfolio category list shared by Work filtering and project editor.
+- Footer text and Privacy Policy/Terms content.
+- “Save changes” applies settings live and reports success/failure. “Download backup” exports the site data as a dated JSON file and reports errors.
+
+ADMIN ACCOUNT (/admin/account)
+
+- Show signed-in username and temporary-password state.
+- Password change form requires current password, new password (at least 10 characters), and matching confirmation; show mismatch/validation errors and success/error feedback.
+- On success, clear inputs and invalidate session state; other sessions are signed out. Provide logout from the global sidebar.
+- Keep authentication server-backed; use secure session cookies, never store plaintext passwords, and do not add public admin registration.
+
+CONTENT, DATA, AND INTERACTION REQUIREMENTS
+
+- Use persistent server-side storage for site settings, page sections, projects, films/categories, solutions, case studies, media, enquiries, CRM contacts, and activity. A refresh must not discard successful admin changes.
+- Public endpoints expose only published content and public settings. Admin endpoints require authentication. Do not send private enquiry, CRM, or account details to public pages.
+- Every CRUD action must have clear saving/loading, empty, success, and error states. Use confirmation for destructive actions; do not silently fail.
+- Publishing an item makes it visible publicly; hidden page sections and drafts remain private. Public content changes should refresh after a successful save.
+- Add meaningful page titles, labels, accessible dialog focus behavior, responsive side panels, and useful empty states. Use data/test selectors on key interactive elements to support testing.
+- The UI must remain usable without hover on touch devices. Ensure media controls do not obscure important content. Avoid autoplay with sound.
+- Include representative sample data only as placeholders; make it easy to replace in the admin and do not imply sample work or outcomes are real.
+
+TECHNICAL EXPECTATIONS
+
+- Implement as a React + TypeScript frontend with client-side routing and a Python FastAPI backend with persistent MongoDB-compatible data storage.
+- Keep admin page components, shared public section components, typed API client/models, and backend routes organized by feature. Make all links and buttons functional.
+- Provide backend validation and useful HTTP errors; reflect those errors in the interface. Use server endpoints for authentication, public content, admin content, media uploads, enquiries, CRM, backup export, and case-study PDF export.
+- Verify public navigation, category filters, project/case-study detail links, contact submission, login/logout and route protection, CRUD/publishing, page-section ordering/visibility, file upload/replace/delete warnings, CRM actions, settings, and password-change validation.

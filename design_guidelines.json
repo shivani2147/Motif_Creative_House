@@ -1,0 +1,243 @@
+{
+  "theme_strategy": {
+    "primary_theme": "Warm Ivory Luxury / Editorial Studio",
+    "theme_polarity": "light_warm",
+    "rationale": "High-end luxury editorial creative studio. Warm ivory base, champagne beige cards, muted brushed gold accents, soft cream highlights, warm slate-grey structure, and deep charcoal for crisp editorial contrast. Explicitly avoids pure dark cyberpunk/AI tropes while maintaining cinematic prestige."
+  },
+  "typography": {
+    "font_family_heading": "Playfair Display Variable, serif",
+    "font_family_body": "DM Sans Variable, sans-serif",
+    "font_family_mono": "IBM Plex Mono, monospace",
+    "font_import": "@import \"@fontsource-variable/playfair-display\";\n@import \"@fontsource-variable/dm-sans\";\n@import \"@fontsource/ibm-plex-mono\";",
+    "scale_px": {
+      "display": 60,
+      "h1": 48,
+      "h2": 36,
+      "h3": 24,
+      "body": 16,
+      "caption": 14
+    },
+    "rules": {
+      "hero_title": "text-4xl sm:text-5xl lg:text-6xl font-serif tracking-tight leading-[1.08] text-[#1F1E1D]",
+      "section_title": "text-2xl sm:text-3xl lg:text-4xl font-serif tracking-tight text-[#1F1E1D]",
+      "section_eyebrow": "text-xs uppercase tracking-[0.22em] font-mono text-[#8C7A5B]",
+      "body_text": "text-base leading-relaxed text-[#4A4744] font-sans font-normal",
+      "admin_heading": "text-xl sm:text-2xl font-sans font-semibold tracking-tight text-[#1F1E1D]"
+    }
+  },
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#FAF8F5",
+        "on_bg": "#1F1E1D",
+        "on_bg_muted": "#5C5854",
+        "roles": {
+          "border": "#E8E3DC",
+          "link": "#9E7B35",
+          "error": "#B91C1C",
+          "success": "#15803D"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#F3EFEA",
+        "on_bg": "#1F1E1D",
+        "on_bg_muted": "#5C5854",
+        "roles": {
+          "border": "#E2DDD5"
+        }
+      },
+      {
+        "name": "card_elevated",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#1F1E1D",
+        "on_bg_muted": "#5C5854",
+        "roles": {
+          "border": "#EDE8E1"
+        }
+      },
+      {
+        "name": "inverse",
+        "kind": "solid",
+        "bg": "#1F1E1D",
+        "on_bg": "#FAF8F5",
+        "on_bg_muted": "#C7C2BA",
+        "roles": {
+          "border": "#363330",
+          "link": "#D4B26F",
+          "accent_gold": "#C5A869"
+        }
+      },
+      {
+        "name": "gold_badge",
+        "kind": "solid",
+        "bg": "#EFE7D8",
+        "on_bg": "#634E24",
+        "on_bg_muted": "#7A6332"
+      },
+      {
+        "name": "hero",
+        "kind": "glass",
+        "contrast_against": "#FAF8F5",
+        "guarantee": "scrim: linear-gradient(to right, rgba(250,248,245,0.95) 0%, rgba(250,248,245,0.80) 50%, rgba(250,248,245,0.40) 100%), backdrop-blur-md",
+        "on_bg": "#1F1E1D",
+        "on_bg_muted": "#524E4A"
+      },
+      {
+        "name": "glass_header",
+        "kind": "glass",
+        "contrast_against": "#FAF8F5",
+        "guarantee": "backdrop-blur-xl bg-[#FAF8F5]/85 border-b border-[#E8E3DC]/80",
+        "on_bg": "#1F1E1D",
+        "on_bg_muted": "#5C5854"
+      },
+      {
+        "name": "admin_sidebar",
+        "kind": "solid",
+        "bg": "#181716",
+        "on_bg": "#FAF8F5",
+        "on_bg_muted": "#A8A29E",
+        "roles": {
+          "active_bg": "#292725",
+          "border": "#2E2C2A",
+          "hover_bg": "#22201E"
+        }
+      }
+    ],
+    "accent": "#9E7B35",
+    "on_accent": "#FFFFFF",
+    "accent_subtle": "#F6F1E7"
+  },
+  "entry_surfaces": {
+    "/": "editorial split hero — cinematic brand statement, gold badge & dual CTAs left, layered film teaser showcase with live video trigger right",
+    "/work": "curated gallery layout — sticky category pill filter bar top, responsive dynamic aspect ratio grid (16:9, 9:16, 1:1) with hover video preview",
+    "/ai-films": "cinematic feature page — widescreen showcase hero, 8-step production pipeline diagram, high-res video showcase",
+    "/digital-solutions": "architectural layout — 3 solution pillars (Website Dev, Web App Dev, AI & Automation), visual capability showcases, contact anchor",
+    "/case-studies": "editorial case journal — client challenge, approach, AI tech stack solution, key metrics & deliverables grid",
+    "/about": "founder signature spread — portrait layout of Shivani Singh, manifesto, why AI & technology vision, Instagram link button",
+    "/contact": "high-touch studio enquiry desk — split layout with detailed service select, timeline, budget dropdowns, WhatsApp & meeting scheduler links",
+    "/admin/login": "monochrome studio keycard gate — centered minimalist champagne card with security badge and credential demo autofill",
+    "/admin": "command control center — dark charcoal studio sidebar, metric stat cards, enquiry pipeline Kanban/list, media manager & live section reordering"
+  },
+  "media": {
+    "image_urls": [
+      {
+        "category": "founder_portrait",
+        "description": "Founder Shivani Singh editorial studio portrait in black turtleneck/blazer with cinematic lighting",
+        "url": "https://images.unsplash.com/photo-1634510979979-4be6881d31bb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwzfHxjcmVhdGl2ZSUyMGRpcmVjdG9yJTIwc3R1ZGlvJTIwcG9ydHJhaXQlMjB3b21hbnxlbnwwfHx8fDE3OTc0MTkwMTl8MA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "founder_portrait_secondary",
+        "description": "Founder Shivani Singh thoughtful creative direction studio close-up",
+        "url": "https://images.unsplash.com/photo-1704660577560-db9a0147ea44?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHw0fHxjcmVhdGl2ZSUyMGRpcmVjdG9yJTIwc3R1ZGlvJTIwcG9ydHJhaXQlMjB3b21hbnxlbnwwfHx8fDE3OTc0MTkwMTl8MA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "cinematic_hero_asset",
+        "description": "High-fashion luxury AI visual campaign editorial asset (blazer/styling)",
+        "url": "https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBmYXNoaW9uJTIwZWRpdG9yaWFsJTIwbHV4dXJ5JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzk3NDE5MDE5fDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "luxury_architecture_space",
+        "description": "Minimal warm architectural space showcasing calm modern luxury and negative space",
+        "url": "https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwxfHxtaW5pbWFsJTIwbHV4dXJ5JTIwYXJjaGl0ZWN0dXJlJTIwZGVzaWduJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzk3NDE5MDE5fDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "architectural_curve",
+        "description": "Curved contemporary white/cream structure symbolizing digital precision & elegance",
+        "url": "https://images.unsplash.com/photo-1483366774565-c783b9f70e2c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwyfHxtaW5pbWFsJTIwbHV4dXJ5JTIwYXJjaGl0ZWN0dXJlJTIwZGVzaWduJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzk3NDE5MDE5fDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "cinematic_portrait_dramatic",
+        "description": "Dramatic AI film visual with color blocking and high production value",
+        "url": "https://images.unsplash.com/photo-1653152707179-125e4e184a0b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxjaW5lbWF0aWMlMjBmYXNoaW9uJTIwZWRpdG9yaWFsJTIwbHV4dXJ5JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzk3NDE5MDE5fDA&ixlib=rb-4.1.0&q=85"
+      }
+    ],
+    "stock_video_sources": [
+      {
+        "name": "cinematic_hero_ambient",
+        "url": "https://assets.mixkit.co/videos/preview/mixkit-abstract-flowing-gold-and-black-liquid-43288-large.mp4",
+        "poster": "https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        "name": "ai_fashion_reel",
+        "url": "https://assets.mixkit.co/videos/preview/mixkit-model-posing-in-neon-lights-39878-large.mp4",
+        "poster": "https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "digital_solutions_ambient",
+        "url": "https://assets.mixkit.co/videos/preview/mixkit-hands-typing-on-a-laptop-in-a-dark-room-43180-large.mp4",
+        "poster": "https://images.unsplash.com/photo-1483366774565-c783b9f70e2c?auto=format&fit=crop&w=800&q=80"
+      }
+    ]
+  },
+  "layout_and_grids": {
+    "container_max_width": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_vertical_spacing": "py-20 sm:py-28 lg:py-32",
+    "bento_portfolio_strategy": "Tetris Grid: 16:9 full-width hero cards, 9:16 vertical reels (col-span-1 md:col-span-4), 1:1 square vignettes (col-span-1 md:col-span-4) with aspect ratio containment and elegant borders",
+    "admin_dashboard_layout": "Sidebar-fixed grid: 64px collapsed / 260px expanded dark slate sidebar with full height, clean header bar with breadcrumb & quick actions, dynamic main content area with dense tabular and card views"
+  },
+  "motion_and_interactions": {
+    "engine": "motion/react",
+    "hero_reveal": "staggered fade-up (opacity: 0 to 1, y: 24 to 0, duration: 0.8s, ease: [0.16, 1, 0.3, 1])",
+    "hover_video_preview": "onMouseEnter: scale thumbnail 1.02, fade in embedded video player with 0.3s crossfade, show gold floating play indicator",
+    "card_hover": "transition-transform duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-15px_rgba(31,30,29,0.07)]",
+    "reduced_motion": "Wrap animations with Framer Motion reduced-motion hooks or standard Tailwind motion-reduce:transition-none"
+  },
+  "accessibility": {
+    "contrast_standard": "WCAG AA / APCA compliant with minimum 4.5:1 on text against light surfaces (#1F1E1D on #FAF8F5 = 14.5:1, #4A4744 on #FAF8F5 = 7.8:1)",
+    "focus_states": "focus-visible:ring-2 focus-visible:ring-[#9E7B35] focus-visible:ring-offset-2 focus-visible:outline-none",
+    "test_attributes": "All clickable buttons, links, inputs, tabs, filter pills, video player triggers, and table actions MUST include kebab-case data-testid attributes"
+  },
+  "component_structure": {
+    "public_routes": {
+      "Home": "frontend/src/pages/Home.tsx (Hero, Featured Work, Studio Intro, AI Creative Production, Digital Solutions, Case Studies, 8-Step Creative Process, Founder Preview, Contact CTA)",
+      "Work": "frontend/src/pages/Work.tsx (Filter tabs, Multi-aspect ratio video cards, Hover preview, Project modal / details)",
+      "AIFilms": "frontend/src/pages/AIFilms.tsx (Cinematic showcase, 8-Step AI Pipeline, Video Showcase, Spec breakdown, Campaign CTA)",
+      "DigitalSolutions": "frontend/src/pages/DigitalSolutions.tsx (Web Dev, Web App, AI & Automation tiers, Interactive feature demo cards, Project enquiry CTA)",
+      "CaseStudies": "frontend/src/pages/CaseStudies.tsx (Detailed case study cards, filterable by industry, modal & full breakdown with metrics)",
+      "About": "frontend/src/pages/About.tsx (Founder Shivani Singh editorial bio, @adcraft.ai.creative Instagram link, Philosophy, AI Tooling stack)",
+      "Contact": "frontend/src/pages/Contact.tsx (Multi-step / categorized enquiry form: Name, Company, Email, Phone, Services multi-select, Budget in INR/USD, Timeline, Description, WhatsApp direct, Calendar booking)"
+    },
+    "admin_routes": {
+      "Login": "frontend/src/pages/admin/AdminLogin.tsx (Secure keycard login, demo credentials shortcut)",
+      "Dashboard": "frontend/src/pages/admin/AdminDashboard.tsx (Stats overview: projects, videos, images, case studies, new enquiries, quick actions)",
+      "PortfolioManager": "frontend/src/pages/admin/AdminPortfolio.tsx (Add/Edit project, aspect ratio select, video URL, category, featured toggle)",
+      "AIFilmsManager": "frontend/src/pages/admin/AdminAIFilms.tsx (Video gallery manager, step customizer)",
+      "DigitalSolutionsManager": "frontend/src/pages/admin/AdminDigitalSolutions.tsx (Service feature lists, deliverables, pricing guides)",
+      "CaseStudiesManager": "frontend/src/pages/admin/AdminCaseStudies.tsx (Rich case study editor: Challenge, Approach, Solution, Results)",
+      "HomePageManager": "frontend/src/pages/admin/AdminHomePage.tsx (Section reorder drag-and-drop, visibility toggles, hero copy edit, restore defaults)",
+      "AboutManager": "frontend/src/pages/admin/AdminAbout.tsx (Bio copy, photo update, Instagram handle, stats)",
+      "ContactManager": "frontend/src/pages/admin/AdminContactDetails.tsx (Studio phone, email, WhatsApp, address, social links)",
+      "MediaLibrary": "frontend/src/pages/admin/AdminMediaLibrary.tsx (Media grid, mock/live file upload with simulated progress, preview, replace, usage warning)",
+      "EnquiriesPipeline": "frontend/src/pages/admin/AdminEnquiries.tsx (Status columns: New, Contacted, In Discussion, Won, Lost, status changer, search, notes)",
+      "WebsiteSettings": "frontend/src/pages/admin/AdminSettings.tsx (SEO metadata, studio tagline, currency preference, social handles)",
+      "AdminAccount": "frontend/src/pages/admin/AdminAccount.tsx (Password change form, active sessions)"
+    },
+    "shared_components": {
+      "Navbar": "frontend/src/components/layout/Navbar.tsx (Glass luxury nav with MOTIF logo, links, 'Start a Project' CTA, mobile drawer)",
+      "Footer": "frontend/src/components/layout/Footer.tsx (Dark charcoal editorial footer, large signature text, Instagram link, quick routes, copyright)",
+      "VideoModal": "frontend/src/components/ui/VideoModal.tsx (Cinematic full-screen player with metadata, aspect ratio fit)",
+      "ProjectCard": "frontend/src/components/portfolio/ProjectCard.tsx (Aspect-ratio-aware thumbnail with video hover preview and category badges)",
+      "SectionWrapper": "frontend/src/components/common/SectionWrapper.tsx (Consistent padding and responsive max-width)"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Retheme frontend/src/index.css with Playfair Display for headings, DM Sans for body, and IBM Plex Mono for badges/code.",
+    "Implement the luxury palette: warm ivory (#FAF8F5), champagne (#F3EFEA), charcoal (#1F1E1D), gold accent (#9E7B35). Never default to cold corporate blue or pure black cyberpunk themes.",
+    "Ensure both marketing pages and private admin portal (/admin and /admin/login) are fully implemented with responsive mobile navigation and rich seed data.",
+    "Seed high-quality portfolio projects across All, AI Films, Corporate Campaigns, Festival Campaigns, Product Advertisements, AI UGC Ads, Digital Solutions, and Websites & Web Apps with 16:9, 9:16, and 1:1 aspect ratios.",
+    "Add video hover previews to project cards and a rich video modal for playback.",
+    "Ensure the Admin CMS features live state persistence (via backend FastAPI API or localStorage fallback with initial seed) for projects, enquiries, section order, media library, and site settings.",
+    "Include Shivani Singh's founder profile with @adcraft.ai.creative Instagram branding and direct link.",
+    "Provide clear testing attributes (data-testid) on all navigation links, buttons, form controls, filter tabs, and admin action triggers."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "anti_ai_rules": "Avoid generic AI robot illustrations, glowing neon purples, and cluttered cards. Keep aesthetic minimal, architectural, and editorial like Watson Design Group or Godly featured luxury studios.",
+    "responsive_admin": "Admin sidebar must collapse on mobile screens with a slide-over sheet or bottom navigation.",
+    "toasts": "Use Sonner for toast notifications when enquiries are sent, admin changes are saved, or media is uploaded."
+  }
+}
