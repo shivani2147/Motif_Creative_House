@@ -42,7 +42,7 @@ commit `.env`.
 Build and start the isolated app:
 
 ```bash
-docker compose config
+docker compose config --quiet
 docker compose up -d --build
 docker compose ps
 curl -fsS http://127.0.0.1:8081/api/
