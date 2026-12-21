@@ -6,7 +6,7 @@ import { SiInstagram } from "@icons-pack/react-simple-icons";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Toaster } from "@/components/ui/sonner";
 import { useSettings } from "@/lib/hooks";
-import type { Settings } from "@/lib/types";
+import type { NavVisibility, Settings } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { btnPrimary, RichText } from "./primitives";
 
@@ -35,13 +35,14 @@ function preventMediaDownload(event: SyntheticEvent<HTMLDivElement>) {
 
 function useNavItems(s?: Settings) {
   const n = s?.nav;
-  return [
-    { to: "/work", label: n?.work || "Work", id: "work" },
-    { to: "/ai-films", label: n?.ai_films || "AI Films", id: "ai-films" },
-    { to: "/digital-solutions", label: n?.digital_solutions || "Digital Solutions", id: "digital-solutions" },
-    { to: "/case-studies", label: n?.case_studies || "Case Studies", id: "case-studies" },
-    { to: "/about", label: n?.about || "About", id: "about" },
+  const items: { key: keyof NavVisibility; to: string; label: string; id: string }[] = [
+    { key: "work", to: "/work", label: n?.work || "Work", id: "work" },
+    { key: "ai_films", to: "/ai-films", label: n?.ai_films || "AI Films", id: "ai-films" },
+    { key: "digital_solutions", to: "/digital-solutions", label: n?.digital_solutions || "Digital Solutions", id: "digital-solutions" },
+    { key: "case_studies", to: "/case-studies", label: n?.case_studies || "Case Studies", id: "case-studies" },
+    { key: "about", to: "/about", label: n?.about || "About", id: "about" },
   ];
+  return items.filter(({ key }) => n?.visibility?.[key] !== false);
 }
 
 function Logo({ s }: { s?: Settings }) {
@@ -60,6 +61,11 @@ function Logo({ s }: { s?: Settings }) {
 
 function Navbar({ s }: { s?: Settings }) {
   const items = useNavItems(s);
+  const mobileItems = [
+    ...(s?.nav?.visibility?.home === false ? [] : [{ to: "/", label: s?.nav?.home || "Home", id: "home" }]),
+    ...items,
+    ...(s?.nav?.visibility?.contact === false ? [] : [{ to: "/contact", label: s?.nav?.contact || "Contact", id: "contact" }]),
+  ];
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const loc = useLocation();
@@ -93,9 +99,11 @@ function Navbar({ s }: { s?: Settings }) {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <Link to="/contact" className={cn(btnPrimary, "hidden px-5 py-2.5 text-[13px] sm:inline-flex")} data-testid="nav-cta-start-project">
-            {s?.nav?.contact && s.nav.contact !== "Contact" ? s.nav.contact : "Start a Project"}
-          </Link>
+          {s?.nav?.visibility?.contact !== false && (
+            <Link to="/contact" className={cn(btnPrimary, "hidden px-5 py-2.5 text-[13px] sm:inline-flex")} data-testid="nav-cta-start-project">
+              {s?.nav?.contact && s.nav.contact !== "Contact" ? s.nav.contact : "Start a Project"}
+            </Link>
+          )}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
               className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink lg:hidden"
@@ -107,7 +115,7 @@ function Navbar({ s }: { s?: Settings }) {
             <SheetContent side="right" className="w-full border-line bg-ivory sm:max-w-sm">
               <SheetTitle className="px-6 pt-6 font-serif text-2xl tracking-[0.18em]">MOTIF</SheetTitle>
               <nav className="flex flex-col gap-1 px-6 py-8" aria-label="Mobile">
-                {[{ to: "/", label: s?.nav?.home || "Home", id: "home" }, ...items, { to: "/contact", label: s?.nav?.contact || "Contact", id: "contact" }].map((i) => (
+                {mobileItems.map((i) => (
                   <NavLink
                     key={i.to}
                     to={i.to}

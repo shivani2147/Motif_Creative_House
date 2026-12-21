@@ -162,6 +162,16 @@ class ContactSettings(BaseModel):
     timelines: list[str] = []
 
 
+class NavVisibility(BaseModel):
+    home: bool = True
+    work: bool = True
+    ai_films: bool = True
+    digital_solutions: bool = True
+    case_studies: bool = True
+    about: bool = True
+    contact: bool = True
+
+
 class NavLabels(BaseModel):
     home: str = "Home"
     work: str = "Work"
@@ -170,6 +180,7 @@ class NavLabels(BaseModel):
     case_studies: str = "Case Studies"
     about: str = "About"
     contact: str = "Contact"
+    visibility: NavVisibility = NavVisibility()
 
 
 class Settings(BaseModel):

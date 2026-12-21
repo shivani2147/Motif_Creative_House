@@ -97,6 +97,9 @@ Add Section options
 12. Website Settings
 - Update the site name, tagline, logo, colours, fonts, SEO, navigation labels,
   portfolio categories, footer, and legal text.
+- In Navigation labels, edit a link's name or use its eye button to show/hide
+  it in the site navigation. Hidden pages remain available by direct URL. The
+  Home eye button controls the mobile menu; the MOTIF logo still links home.
 - Click Save changes to apply settings. Download backup to export site data.
 
 13. Admin Account

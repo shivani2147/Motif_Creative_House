@@ -1,14 +1,14 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Download } from "lucide-react";
+import { Download, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { apiGet, apiPost, apiPut } from "@/lib/api";
 import { errorMessage } from "@/lib/hooks";
-import type { ContactSettings, NavLabels, OkOut, Settings } from "@/lib/types";
-import { AdminHeader, FormFields, type FieldDef } from "@/components/admin/fields";
+import type { ContactSettings, NavLabels, NavVisibility, OkOut, Settings } from "@/lib/types";
+import { AdminHeader, FormFields } from "@/components/admin/fields";
 import PageEditor from "@/components/admin/PageEditor";
 import { useMe } from "@/components/admin/AdminLayout";
 
@@ -51,11 +51,65 @@ function SaveBar({ onSave, pending, testId }: { onSave: () => void; pending: boo
   );
 }
 
-const NAV_FIELDS: FieldDef[] = (["home", "work", "ai_films", "digital_solutions", "case_studies", "about", "contact"] as const).map((k) => ({
-  key: k,
-  label: k.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase()),
-  type: "text",
-}));
+const NAV_ITEMS: { key: keyof NavVisibility; label: string }[] = [
+  { key: "home", label: "Home (mobile menu)" },
+  { key: "work", label: "Work" },
+  { key: "ai_films", label: "AI Films" },
+  { key: "digital_solutions", label: "Digital Solutions" },
+  { key: "case_studies", label: "Case Studies" },
+  { key: "about", label: "About" },
+  { key: "contact", label: "Contact / Start a Project" },
+];
+
+const DEFAULT_NAV_VISIBILITY: NavVisibility = {
+  home: true,
+  work: true,
+  ai_films: true,
+  digital_solutions: true,
+  case_studies: true,
+  about: true,
+  contact: true,
+};
+
+function NavigationLabelsEditor({ value, onChange }: { value: NavLabels; onChange: (value: NavLabels) => void }) {
+  return (
+    <div className="space-y-3">
+      {NAV_ITEMS.map((item) => {
+        const visible = value.visibility?.[item.key] ?? true;
+        return (
+          <div key={item.key} className="flex items-end gap-3">
+            <div className="min-w-0 flex-1 space-y-2">
+              <Label htmlFor={`settings-nav-${item.key}`}>{item.label}</Label>
+              <Input
+                id={`settings-nav-${item.key}`}
+                value={value[item.key]}
+                onChange={(event) => onChange({ ...value, [item.key]: event.currentTarget.value })}
+                data-testid={`settings-nav-${item.key}-input`}
+              />
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() =>
+                onChange({
+                  ...value,
+                  visibility: { ...DEFAULT_NAV_VISIBILITY, ...value.visibility, [item.key]: !visible },
+                })
+              }
+              aria-label={`${visible ? "Hide" : "Show"} ${item.label} navigation link`}
+              aria-pressed={visible}
+              title={visible ? "Visible in navigation" : "Hidden from navigation"}
+              data-testid={`settings-nav-${item.key}-visibility`}
+            >
+              {visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+            </Button>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 function ColorField({ label, value, onChange, testId }: { label: string; value: string; onChange: (v: string) => void; testId: string }) {
   return (
@@ -154,8 +208,8 @@ export function AdminSettings() {
             ]}
           />
         </Card>
-        <Card title="Navigation labels">
-          <FormFields<NavLabels> prefix="settings-nav" value={draft.nav} onChange={(nav) => set({ nav })} fields={NAV_FIELDS} />
+        <Card title="Navigation labels" description="Rename links or use the eye buttons to show/hide them. Hidden pages remain available by direct URL.">
+          <NavigationLabelsEditor value={draft.nav} onChange={(nav) => set({ nav })} />
         </Card>
         <Card title="Portfolio categories" description="Filter tabs on the Work page and options when adding a project.">
           <FormFields prefix="settings-categories" value={draft} onChange={setDraft} fields={[{ key: "portfolio_categories", label: "Categories", type: "list" }]} />

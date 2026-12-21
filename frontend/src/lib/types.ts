@@ -131,6 +131,16 @@ export interface ContactSettings {
   timelines: string[];
 }
 
+export interface NavVisibility {
+  home: boolean;
+  work: boolean;
+  ai_films: boolean;
+  digital_solutions: boolean;
+  case_studies: boolean;
+  about: boolean;
+  contact: boolean;
+}
+
 export interface NavLabels {
   home: string;
   work: string;
@@ -139,6 +149,7 @@ export interface NavLabels {
   case_studies: string;
   about: string;
   contact: string;
+  visibility: NavVisibility;
 }
 
 export interface Settings {
