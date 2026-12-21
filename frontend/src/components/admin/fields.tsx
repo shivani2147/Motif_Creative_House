@@ -8,11 +8,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Textarea } from "@/components/ui/textarea";
 import { apiGet, apiUpload } from "@/lib/api";
 import { errorMessage } from "@/lib/hooks";
 import type { GalleryItem, Media } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import RichTextArea from "./RichTextArea";
 
 export const IMAGE_ACCEPT = ".jpg,.jpeg,.png,.webp,.gif";
 export const VIDEO_ACCEPT = ".mp4,.webm";
@@ -316,7 +316,7 @@ export function FormFields<T extends object>({ fields, value, onChange, prefix }
         let control: ReactNode;
         switch (f.type) {
           case "textarea":
-            control = <Textarea id={id} rows={4} value={String(rec[f.key] ?? "")} onChange={(e) => set(f.key, e.target.value)} data-testid={`${tid}-input`} />;
+            control = <RichTextArea id={id} rows={4} value={String(rec[f.key] ?? "")} onChange={(v) => set(f.key, v)} data-testid={`${tid}-input`} />;
             break;
           case "select":
             control = (

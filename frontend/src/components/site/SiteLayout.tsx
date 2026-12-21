@@ -8,7 +8,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { useSettings } from "@/lib/hooks";
 import type { Settings } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { btnPrimary } from "./primitives";
+import { btnPrimary, RichText } from "./primitives";
 
 const HEADING_FONTS: Record<string, string> = { "Playfair Display": "'Playfair Display Variable'", Lora: "'Lora Variable'" };
 const BODY_FONTS: Record<string, string> = {
@@ -139,9 +139,7 @@ function Footer({ s }: { s?: Settings }) {
           <div className="lg:col-span-6">
             <p className="font-serif text-5xl tracking-[0.12em] sm:text-7xl">{s?.site_name || "MOTIF"}</p>
             <p className="mt-3 font-serif text-lg italic text-gold-soft">{s?.tagline || "Every Idea Has a Signature."}</p>
-            <p className="mt-8 max-w-md text-sm leading-relaxed text-[#C7C2BA]" data-testid="footer-text">
-              {s?.footer_text}
-            </p>
+            <RichText text={s?.footer_text ?? ""} className="mt-8 max-w-md text-sm leading-relaxed text-[#C7C2BA]" testId="footer-text" />
           </div>
           <div className="lg:col-span-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold-soft">Explore</p>

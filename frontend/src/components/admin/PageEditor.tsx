@@ -9,13 +9,13 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Textarea } from "@/components/ui/textarea";
 import { apiGet, apiPost, apiPut } from "@/lib/api";
 import { errorMessage } from "@/lib/hooks";
 import type { Page, PageKey, Section, SectionItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useReorderable } from "./CollectionManager";
 import { ConfirmDialog, FormFields, MediaField, type FieldDef } from "./fields";
+import RichTextArea from "./RichTextArea";
 
 const T = (key: string, label: string, type: FieldDef["type"] = "text"): FieldDef => ({ key, label, type });
 const CTA = [T("cta_label", "Button text"), T("cta_link", "Button link")];
@@ -75,7 +75,7 @@ function ItemsEditor({ items, onChange, withImage, hint }: { items: SectionItem[
               <Trash2 className="h-3.5 w-3.5 text-destructive" />
             </Button>
           </div>
-          <Textarea value={it.text} rows={2} placeholder="Text (optional)" onChange={(e) => set(i, { text: e.target.value })} />
+          <RichTextArea value={it.text} rows={2} placeholder="Text (optional)" onChange={(text) => set(i, { text })} />
           {withImage && <MediaField label="Image" value={it.image_url} onChange={(v) => set(i, { image_url: v })} kind="image" testId={`section-item-image-${i}`} />}
         </div>
       ))}

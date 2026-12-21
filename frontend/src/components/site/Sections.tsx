@@ -8,7 +8,7 @@ import type { AspectRatio, Film, Section, Solution } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import ContactForm from "./ContactForm";
 import ProjectCard from "./ProjectCard";
-import { AmbientVideo, aspectClass, btnGhost, btnPrimary, Eyebrow, HoverVideo, Paragraphs, Reveal, SmartLink } from "./primitives";
+import { AmbientVideo, aspectClass, btnGhost, btnPrimary, Eyebrow, HoverVideo, Paragraphs, Reveal, RichText, RichTextContent, SmartLink } from "./primitives";
 
 type Props = { s: Section };
 
@@ -112,7 +112,7 @@ function Hero({ s }: Props) {
           </h1>
         </Reveal>
         <Reveal delay={0.3}>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#4A4744] sm:text-lg">{s.body}</p>
+          <RichText text={s.body} className="mt-6 max-w-xl text-base leading-relaxed text-[#4A4744] sm:text-lg" />
           <Ctas s={s} />
         </Reveal>
       </div>
@@ -128,7 +128,7 @@ function PageHeader({ s }: Props) {
         <Reveal>
           <Eyebrow>{s.eyebrow}</Eyebrow>
           <h1 className="mt-6 max-w-4xl font-serif text-4xl leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">{s.heading}</h1>
-          {s.body && <p className="mt-8 max-w-2xl text-lg leading-relaxed text-stone">{s.body}</p>}
+          {s.body && <RichText text={s.body} className="mt-8 max-w-2xl text-lg leading-relaxed text-stone" />}
           <Ctas s={s} />
         </Reveal>
         {media && (
@@ -200,7 +200,7 @@ function Services({ s }: Props) {
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <Head s={s} />
-          {s.body && <p className="mt-6 max-w-md leading-relaxed text-stone">{s.body}</p>}
+          {s.body && <RichText text={s.body} className="mt-6 max-w-md leading-relaxed text-stone" />}
           <Ctas s={s} />
           {s.image_url && (
             <div className="mt-12 hidden aspect-[4/3] overflow-hidden rounded-sm lg:block">
@@ -216,7 +216,7 @@ function Services({ s }: Props) {
                   <span className="font-mono text-xs text-gold">{String(i + 1).padStart(2, "0")}</span>
                   <div className="flex-1">
                     <p className="font-serif text-xl text-ink transition-transform duration-500 group-hover:translate-x-2 sm:text-2xl">{it.title}</p>
-                    {it.text && <p className="mt-2 text-sm text-stone">{it.text}</p>}
+                    {it.text && <RichText text={it.text} className="mt-2 text-sm text-stone" />}
                   </div>
                 </li>
               </Reveal>
@@ -246,7 +246,7 @@ function Columns({ s }: Props) {
                   .filter(Boolean)
                   .map((line) => (
                     <li key={line} className="flex items-center gap-3 text-sm text-[#4A4744]">
-                      <span className="h-px w-4 bg-gold" /> {line}
+                      <span className="h-px w-4 bg-gold" /> <RichTextContent text={line} />
                     </li>
                   ))}
               </ul>
@@ -272,7 +272,7 @@ function Process({ s }: Props) {
               <li data-testid={`${s.id}-step-${i}`}>
                 <span className="font-serif text-4xl text-gold-soft">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-6 font-serif text-xl">{it.title}</p>
-                {it.text && <p className="mt-3 text-sm leading-relaxed text-[#C7C2BA]">{it.text}</p>}
+                {it.text && <RichText text={it.text} className="mt-3 text-sm leading-relaxed text-[#C7C2BA]" />}
               </li>
             </Reveal>
           ))}
@@ -309,7 +309,7 @@ function CaseStudiesPreview({ s, all = false }: Props & { all?: boolean }) {
                 </div>
                 <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.22em] text-gold">{[c.category, c.client].filter(Boolean).join(" · ")}</p>
                 <h3 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-gold">{c.title}</h3>
-                {c.overview && <p className="mt-3 line-clamp-2 text-sm text-stone">{c.overview}</p>}
+                {c.overview && <RichText text={c.overview} className="mt-3 line-clamp-2 text-sm text-stone" />}
               </Link>
             </Reveal>
           ))}
@@ -333,7 +333,7 @@ function Founder({ s }: Props) {
           <Eyebrow>{s.eyebrow}</Eyebrow>
           <h2 className="mt-5 font-serif text-4xl sm:text-6xl">{s.heading}</h2>
           {s.subheading && <p className="mt-3 font-serif text-lg italic text-gold">{s.subheading}</p>}
-          <p className="mt-8 max-w-lg text-lg leading-relaxed text-[#4A4744]">{s.body}</p>
+          <RichText text={s.body} className="mt-8 max-w-lg text-lg leading-relaxed text-[#4A4744]" />
           <Ctas s={s} />
         </Reveal>
       </div>
@@ -350,7 +350,7 @@ function Cta({ s }: Props) {
           <div className="relative max-w-3xl">
             {s.eyebrow && <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold-soft">{s.eyebrow}</p>}
             <h2 className="mt-5 font-serif text-3xl leading-[1.1] sm:text-5xl lg:text-6xl">{s.heading}</h2>
-            {s.body && <p className="mt-6 max-w-xl text-[#C7C2BA]">{s.body}</p>}
+            {s.body && <RichText text={s.body} className="mt-6 max-w-xl text-[#C7C2BA]" />}
             <Ctas s={s} dark />
           </div>
         </Reveal>
@@ -365,8 +365,8 @@ function Quote({ s }: Props) {
       <div className="container-x max-w-5xl">
         <Reveal>
           <Eyebrow>{s.eyebrow}</Eyebrow>
-          <blockquote className="mt-8 font-serif text-3xl leading-[1.2] tracking-tight sm:text-5xl">“{s.heading}”</blockquote>
-          {s.body && <p className="mt-8 max-w-2xl text-lg leading-relaxed text-stone">{s.body}</p>}
+          <blockquote className="mt-8 whitespace-pre-wrap font-serif text-3xl leading-[1.2] tracking-tight sm:text-5xl">“<RichTextContent text={s.heading} />”</blockquote>
+          {s.body && <RichText text={s.body} className="mt-8 max-w-2xl text-lg leading-relaxed text-stone" />}
         </Reveal>
       </div>
     </section>
@@ -385,7 +385,7 @@ function Gallery({ s }: Props) {
             <Reveal key={i} className="mb-6 break-inside-avoid">
               {it.image_url && <img src={it.image_url} alt={it.title || s.heading} loading="lazy" className="w-full rounded-sm" />}
               {it.title && <p className="mt-3 font-serif text-lg">{it.title}</p>}
-              {it.text && <p className="text-sm text-stone">{it.text}</p>}
+              {it.text && <RichText text={it.text} className="text-sm text-stone" />}
             </Reveal>
           ))}
         </div>
@@ -517,7 +517,7 @@ export function VideoDialog({
         </div>
         <div className="px-1 pb-1 pt-2">
           <DialogTitle className="font-serif text-xl">{title}</DialogTitle>
-          {description && <DialogDescription className="mt-1 text-sm text-stone">{description}</DialogDescription>}
+          {description && <DialogDescription className="mt-1 whitespace-pre-wrap text-sm text-stone"><RichTextContent text={description} /></DialogDescription>}
         </div>
       </DialogContent>
     </Dialog>
@@ -549,7 +549,7 @@ function FilmsGallery({ s }: Props) {
               </div>
               <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-gold">{f.category}</p>
               <p className="mt-1 font-serif text-xl group-hover:text-gold">{f.title}</p>
-              {f.description && <p className="mt-1 line-clamp-2 text-sm text-stone">{f.description}</p>}
+              {f.description && <RichText text={f.description} className="mt-1 line-clamp-2 text-sm text-stone" />}
             </button>
           ))}
         </div>
@@ -595,7 +595,7 @@ function SolutionsGallery({ s }: Props) {
                 </div>
                 <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-gold">{x.kind}</p>
                 <p className="mt-1 font-serif text-2xl group-hover:text-gold">{x.title}</p>
-                {x.description && <p className="mt-2 max-w-xl text-sm text-stone">{x.description}</p>}
+                {x.description && <RichText text={x.description} className="mt-2 max-w-xl text-sm text-stone" />}
               </button>
             </Reveal>
           ))}
@@ -605,7 +605,7 @@ function SolutionsGallery({ s }: Props) {
         <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
           <DialogContent className="max-h-[90vh] overflow-y-auto border-line bg-ivory sm:max-w-4xl">
             <DialogTitle className="font-serif text-2xl">{active.title}</DialogTitle>
-            <DialogDescription className="text-stone">{active.description}</DialogDescription>
+            <DialogDescription className="whitespace-pre-wrap text-stone"><RichTextContent text={active.description} /></DialogDescription>
             <div className="space-y-4">
               {active.video_url ? (
                 <video
@@ -670,7 +670,7 @@ function AboutIntro({ s }: Props) {
           <h1 className="mt-6 font-serif text-3xl leading-[1.15] tracking-tight sm:text-5xl" data-testid="about-heading">
             {s.heading}
           </h1>
-          {first && <p className="mt-8 font-serif text-xl italic leading-relaxed text-gold">{first}</p>}
+          {first && <RichText text={first} className="mt-8 font-serif text-xl italic leading-relaxed text-gold" />}
           <Paragraphs text={rest.join("\n\n")} className="mt-6 leading-relaxed text-[#4A4744]" />
           {s.cta_label && (
             <SmartLink href={s.cta_link} className={cn(btnPrimary, "mt-10")} testId="about-instagram-button">

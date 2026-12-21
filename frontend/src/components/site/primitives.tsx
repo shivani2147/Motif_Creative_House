@@ -61,12 +61,29 @@ export function Paragraphs({ text, className }: { text: string; className?: stri
   if (!text) return null;
   return (
     <div className={cn("space-y-4", className)}>
-      {text.split(/\n{2,}/).map((p, i) => (
-        <p key={i} className="whitespace-pre-line">
-          {p}
+      {text.replace(/\r\n?/g, "\n").split(/\n{2,}/).map((p, i) => (
+        <p key={i} className="whitespace-pre-wrap">
+          <RichTextContent text={p} />
         </p>
       ))}
     </div>
+  );
+}
+
+export function RichText({ text, className, testId }: { text: string; className?: string; testId?: string }) {
+  if (!text) return null;
+  return (
+    <p className={cn("whitespace-pre-wrap", className)} data-testid={testId}>
+      <RichTextContent text={text} />
+    </p>
+  );
+}
+
+export function RichTextContent({ text }: { text: string }) {
+  return text.replace(/\r\n?/g, "\n").split(/(\*\*[\s\S]+?\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") && part.length > 4
+      ? <strong key={i}>{part.slice(2, -2)}</strong>
+      : part
   );
 }
 

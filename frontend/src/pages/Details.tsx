@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useCaseStudy, useProject, useProjects, useSeo } from "@/lib/hooks";
-import { aspectClass, btnGhost, btnPrimary, Eyebrow, Paragraphs, Reveal } from "@/components/site/primitives";
+import { aspectClass, btnGhost, btnPrimary, Eyebrow, Paragraphs, Reveal, RichText } from "@/components/site/primitives";
 import ProjectCard from "@/components/site/ProjectCard";
 import type { GalleryItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -106,7 +106,7 @@ export function ProjectDetail() {
         </Reveal>
         <div className="mt-16 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="font-serif text-xl leading-relaxed text-ink">{p.description}</p>
+            <RichText text={p.description} className="font-serif text-xl leading-relaxed text-ink" />
             {p.external_link && (
               <a href={p.external_link} target="_blank" rel="noopener noreferrer" className={cn(btnGhost, "mt-8")} data-testid="project-external-link">
                 View project <ArrowUpRight className="h-4 w-4" />

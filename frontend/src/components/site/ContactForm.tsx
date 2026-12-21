@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { apiPost } from "@/lib/api";
 import { errorMessage, useSettings } from "@/lib/hooks";
 import type { EnquiryAck, EnquiryIn } from "@/lib/types";
-import { btnPrimary } from "./primitives";
+import { btnPrimary, RichText } from "./primitives";
 
 const EMPTY: EnquiryIn = { full_name: "", company: "", email: "", phone: "", service: "", budget: "", description: "", timeline: "", website: "" };
 
@@ -67,7 +67,7 @@ export default function ContactForm() {
           <div className="rounded-sm border border-line bg-white p-10" data-testid="enquiry-success-message">
             <CheckCircle2 className="h-8 w-8 text-gold" />
             <h2 className="mt-6 font-serif text-3xl">Thank you.</h2>
-            <p className="mt-3 max-w-md leading-relaxed text-stone">{done}</p>
+            <RichText text={done} className="mt-3 max-w-md leading-relaxed text-stone" />
             <button className="mt-8 text-sm text-gold underline-offset-4 hover:underline" onClick={() => setDone(null)} data-testid="enquiry-send-another-button">
               Send another enquiry
             </button>
