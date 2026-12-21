@@ -23,10 +23,10 @@ const CTA2 = [T("cta2_label", "Second button text"), T("cta2_link", "Second butt
 const HEAD = [T("eyebrow", "Small label (eyebrow)"), T("heading", "Heading")];
 
 const TYPE_INFO: Record<string, { name: string; fields: FieldDef[]; items?: boolean; itemImage?: boolean; note?: string; itemHint?: string }> = {
-  hero: { name: "Hero", fields: [T("eyebrow", "Brand wordmark"), T("subheading", "Tagline"), T("heading", "Main headline"), T("body", "Supporting text", "textarea"), T("video_url", "Showreel video (MP4/WebM — plays muted; visitors can turn sound on)", "video"), T("image_url", "Poster / background image (shown while the video loads, or alone)", "image"), ...CTA, ...CTA2] },
-  page_header: { name: "Page header", fields: [...HEAD, T("body", "Intro text", "textarea"), T("video_url", "Cinematic video", "video"), T("image_url", "Cinematic image", "image"), ...CTA] },
+  hero: { name: "Hero", fields: [T("eyebrow", "Brand wordmark"), T("subheading", "Tagline"), T("heading", "Main headline"), T("body", "Supporting text", "textarea"), T("video_url", "Showreel video (MP4/WebM — plays muted; visitors can pause or turn sound on)", "video"), T("image_url", "Poster / background image (shown while the video loads, or alone)", "image"), ...CTA, ...CTA2] },
+  page_header: { name: "Page header", fields: [...HEAD, T("body", "Intro text", "textarea"), T("video_url", "Cinematic video (plays muted; visitors can pause or turn sound on)", "video"), T("image_url", "Cinematic image", "image"), ...CTA] },
   featured_work: { name: "Featured work", fields: [...HEAD, ...CTA], note: "Shows projects marked “Featured” in Manage Portfolio." },
-  text_media: { name: "Text & media", fields: [...HEAD, T("body", "Text", "textarea"), T("image_url", "Image", "image"), T("video_url", "Video (optional)", "video"), ...CTA] },
+  text_media: { name: "Text & media", fields: [...HEAD, T("body", "Text", "textarea"), T("image_url", "Image", "image"), T("video_url", "Video (optional; visitors can pause or turn sound on)", "video"), ...CTA] },
   services: { name: "Services list", fields: [...HEAD, T("body", "Intro text", "textarea"), T("image_url", "Image", "image"), ...CTA], items: true },
   columns: { name: "Columns", fields: HEAD, items: true, itemHint: "Use one line per bullet in the text." },
   process: { name: "Process steps", fields: HEAD, items: true },

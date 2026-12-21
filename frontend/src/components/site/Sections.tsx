@@ -504,7 +504,7 @@ export function VideoDialog({
               src={video}
               poster={poster}
               controls
-              controlsList="nodownload"
+              controlsList="nodownload nofullscreen"
               disablePictureInPicture
               autoPlay
               playsInline
@@ -612,7 +612,7 @@ function SolutionsGallery({ s }: Props) {
                   src={active.video_url}
                   poster={active.image_url}
                   controls
-                  controlsList="nodownload"
+                  controlsList="nodownload nofullscreen"
                   disablePictureInPicture
                   playsInline
                   className="w-full rounded-sm"
@@ -626,7 +626,7 @@ function SolutionsGallery({ s }: Props) {
                     key={i}
                     src={g.url}
                     controls
-                    controlsList="nodownload"
+                    controlsList="nodownload nofullscreen"
                     disablePictureInPicture
                     playsInline
                     className="w-full rounded-sm"

@@ -214,7 +214,7 @@ function MediaDetail({ media, onClose, onChanged }: { media: Media; onClose: () 
           </DialogHeader>
           <div className="overflow-hidden rounded-md border border-line bg-champagne">
             {media.kind === "video" ? (
-              <video src={previewUrl} controls playsInline className="max-h-[50vh] w-full bg-ink" data-testid="media-detail-video" />
+              <video src={previewUrl} controls controlsList="nodownload nofullscreen" playsInline className="max-h-[50vh] w-full bg-ink" data-testid="media-detail-video" />
             ) : (
               <img src={previewUrl} alt={media.alt} className="mx-auto max-h-[50vh] object-contain" data-testid="media-detail-image" />
             )}

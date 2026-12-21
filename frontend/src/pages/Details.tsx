@@ -28,7 +28,7 @@ function GalleryGrid({ items, alt }: { items: GalleryItem[]; alt: string }) {
             <video
               src={g.url}
               controls
-              controlsList="nodownload"
+              controlsList="nodownload nofullscreen"
               disablePictureInPicture
               playsInline
               preload="metadata"
@@ -54,7 +54,7 @@ function Player({ video, poster, ratio, title }: { video: string; poster: string
             src={video}
             poster={poster || undefined}
             controls
-            controlsList="nodownload"
+            controlsList="nodownload nofullscreen"
             disablePictureInPicture
             playsInline
             preload="metadata"
