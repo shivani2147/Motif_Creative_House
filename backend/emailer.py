@@ -1,5 +1,10 @@
+import asyncio
 import logging
 import os
+import smtplib
+import ssl
+from email.message import EmailMessage
+from email.utils import formataddr, make_msgid
 from html import escape
 
 import httpx
@@ -16,8 +21,13 @@ BILLING_CODES = ("insufficient_credits", "integration_disabled", "daily_limit_re
 
 
 async def send_email(*, to: list[str], subject: str, html: str, idempotency_key: str | None = None) -> str:
-    """Send one email; `html` comes from a server-side template (G4). Returns the provider id."""
+    """Send one email from a server-side template (G4) and return its message id."""
     _assert_safe_email(subject, html)
+    provider = os.environ.get("EMAIL_PROVIDER", "emergent").strip().lower()
+    if provider == "smtp":
+        return await asyncio.to_thread(_send_smtp_email, to, subject, html)
+    if provider != "emergent":
+        raise HTTPException(503, "Email provider is not configured")
     key = os.environ.get("EMERGENT_EMAIL_KEY")
     if not key:
         raise HTTPException(503, "Email is not configured yet")
@@ -45,6 +55,45 @@ async def send_email(*, to: list[str], subject: str, html: str, idempotency_key:
         raise HTTPException(429, "Too many emails, try again in a few minutes")
     logger.error("Email send failed: %s %s", resp.status_code, resp.text[:200])
     raise HTTPException(502, "Failed to send email")
+
+
+def _send_smtp_email(to: list[str], subject: str, html: str) -> str:
+    username = os.environ.get("SMTP_USERNAME", "").strip()
+    password = os.environ.get("SMTP_PASSWORD", "").replace(" ", "")
+    from_address = os.environ.get("SMTP_FROM_ADDRESS", "").strip() or username
+    host = os.environ.get("SMTP_HOST", "smtp.gmail.com").strip()
+    try:
+        port = int(os.environ.get("SMTP_PORT", "587"))
+    except ValueError as exc:
+        raise HTTPException(503, "SMTP email configuration is invalid") from exc
+    if not username or not password or not from_address or not host or not 1 <= port <= 65535:
+        raise HTTPException(503, "SMTP email is not configured yet")
+
+    message = EmailMessage()
+    message["From"] = formataddr((EMAIL_FROM_NAME, from_address))
+    message["To"] = ", ".join(to)
+    message["Subject"] = subject
+    message["Message-ID"] = make_msgid()
+    if EMAIL_REPLY_TO:
+        message["Reply-To"] = EMAIL_REPLY_TO
+    message.set_content("This message contains HTML content.")
+    message.add_alternative(html, subtype="html")
+
+    context = ssl.create_default_context()
+    if port == 465:
+        with smtplib.SMTP_SSL(host, port, timeout=30, context=context) as client:
+            client.login(username, password)
+            refused = client.send_message(message)
+    else:
+        with smtplib.SMTP(host, port, timeout=30) as client:
+            client.ehlo()
+            client.starttls(context=context)
+            client.ehlo()
+            client.login(username, password)
+            refused = client.send_message(message)
+    if refused:
+        raise smtplib.SMTPRecipientsRefused(refused)
+    return message["Message-ID"]
 
 
 def followup_reminder_html(contacts: list[dict], today: str, crm_url: str) -> str:
