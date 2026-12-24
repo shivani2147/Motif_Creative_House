@@ -4,11 +4,14 @@ import AdminLayout from "@/components/admin/AdminLayout";
 import SitePage from "@/pages/SitePage";
 import { CaseStudyDetail, ProjectDetail } from "@/pages/Details";
 import { Legal, NotFound } from "@/pages/Legal";
+import ServicesPricing from "@/pages/ServicesPricing";
 import AdminLogin from "@/pages/admin/AdminLogin";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminMedia from "@/pages/admin/AdminMedia";
 import AdminEnquiries from "@/pages/admin/AdminEnquiries";
 import AdminCRM from "@/pages/admin/AdminCRM";
+import AdminProposalManagement from "@/pages/admin/AdminProposalManagement";
+import AdminServicesPricing from "@/pages/admin/AdminServicesPricing";
 import { AdminAbout, AdminCaseStudies, AdminFilms, AdminHome, AdminPortfolio, AdminSolutions } from "@/pages/admin/Managers";
 import { AdminAccount, AdminContact, AdminSettings } from "@/pages/admin/AdminSettings";
 
@@ -22,6 +25,7 @@ export default function App() {
         <Route path="/work/:slug" element={<ProjectDetail />} />
         <Route path="/ai-films" element={<SitePage key="ai-films" pageKey="ai-films" />} />
         <Route path="/digital-solutions" element={<SitePage key="ds" pageKey="digital-solutions" />} />
+        <Route path="/services-pricing" element={<ServicesPricing />} />
         <Route path="/case-studies" element={<SitePage key="cs" pageKey="case-studies" />} />
         <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
         <Route path="/about" element={<SitePage key="about" pageKey="about" />} />
@@ -42,6 +46,8 @@ export default function App() {
         <Route path="contact" element={<AdminContact />} />
         <Route path="enquiries" element={<AdminEnquiries />} />
         <Route path="crm" element={<AdminCRM />} />
+        <Route path="proposal-quotation-management" element={<AdminProposalManagement />} />
+        <Route path="services-pricing" element={<AdminServicesPricing />} />
         <Route path="media" element={<AdminMedia />} />
         <Route path="settings" element={<AdminSettings />} />
         <Route path="account" element={<AdminAccount />} />

@@ -137,6 +137,7 @@ export interface NavVisibility {
   ai_films: boolean;
   digital_solutions: boolean;
   case_studies: boolean;
+  services_pricing: boolean;
   about: boolean;
   contact: boolean;
 }
@@ -147,9 +148,32 @@ export interface NavLabels {
   ai_films: string;
   digital_solutions: string;
   case_studies: string;
+  services_pricing: string;
   about: string;
   contact: string;
   visibility: NavVisibility;
+}
+
+export type TemplateKind = "proposal" | "quotation";
+
+export interface DocumentTemplate {
+  kind: TemplateKind;
+  title: string;
+  content: string;
+  updated_at: string;
+}
+
+export interface SavedDocument {
+  id: string;
+  kind: TemplateKind;
+  document_number: number;
+  title: string;
+  created_at: string;
+}
+
+export interface SavedDocumentDetails extends SavedDocument {
+  page_count: number;
+  content: string;
 }
 
 export interface Settings {
@@ -180,6 +204,7 @@ export interface EnquiryIn {
   email: string;
   phone: string;
   service: string;
+  selected_package: string;
   budget: string;
   description: string;
   timeline: string;
@@ -193,6 +218,7 @@ export interface Enquiry {
   email: string;
   phone: string;
   service: string;
+  selected_package: string;
   budget: string;
   description: string;
   timeline: string;
@@ -309,3 +335,60 @@ export interface CrmSummary {
   follow_ups_due: number;
 }
 export type PageKey = "home" | "work" | "ai-films" | "digital-solutions" | "case-studies" | "about" | "contact";
+
+export type ServicePricingType = "one_time" | "monthly" | "yearly" | "custom";
+export type ServicePriceDisplay = "fixed" | "range" | "starting_at" | "contact";
+
+export interface ServicePackage {
+  id: string;
+  name: string;
+  description: string;
+  min_price: number | null;
+  max_price: number | null;
+  currency: string;
+  pricing_type: ServicePricingType;
+  price_display: ServicePriceDisplay;
+  price_suffix: string;
+  custom_note: string;
+  deliverables: string[];
+  badge: string;
+  featured: boolean;
+  published: boolean;
+  order: number;
+  quote_enabled: boolean;
+  quote_button_text: string;
+  purchase_url: string;
+}
+
+export interface ServiceCategory {
+  id: string;
+  name: string;
+  description: string;
+  image_url: string;
+  icon: string;
+  order: number;
+  published: boolean;
+  packages: ServicePackage[];
+}
+
+export interface ServicesPricingConfig {
+  enabled: boolean;
+  show_in_navigation: boolean;
+  heading: string;
+  intro: string;
+  hero_image_url: string;
+  show_prices: boolean;
+  quote_target: "contact" | "form";
+  footer_cta_heading: string;
+  footer_cta_text: string;
+  footer_cta_button: string;
+  disclaimer: string;
+  terms: string[];
+  categories: ServiceCategory[];
+}
+
+export interface ServicesPricingState {
+  draft: ServicesPricingConfig;
+  published: ServicesPricingConfig;
+  updated_at: string;
+}

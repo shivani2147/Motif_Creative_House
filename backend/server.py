@@ -14,7 +14,7 @@ load_dotenv(ROOT_DIR / '.env')
 from lib.auth import ensure_admin  # noqa: E402
 from lib.db import client, ensure_indexes  # noqa: E402
 from lib.usage import refresh_public_media  # noqa: E402
-from routers import auth, content, crm, cron, enquiries, media  # noqa: E402
+from routers import auth, content, crm, cron, document_management, enquiries, media, services_pricing, templates  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -27,6 +27,7 @@ async def lifespan(app: FastAPI):
         await ensure_admin()
         await content.seed_defaults()
         await content.migrate()
+        await services_pricing.seed_services_pricing()
         await refresh_public_media()
     except Exception as exc:  # never block boot
         logger.error("startup seed failed: %s", exc)
@@ -55,6 +56,9 @@ api_router.include_router(enquiries.admin_router)
 api_router.include_router(media.public_router)
 api_router.include_router(media.admin_router)
 api_router.include_router(crm.router)
+api_router.include_router(templates.router)
+api_router.include_router(services_pricing.router)
+api_router.include_router(document_management.router)
 api_router.include_router(cron.router)
 
 app.add_middleware(

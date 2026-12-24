@@ -164,8 +164,17 @@ async def load_settings() -> dict:
 @public_router.get("/settings", response_model=Settings)
 async def public_settings():
     s = await load_settings()
+    published_services = await db.services_pricing.find_one({"key": "main"}, {"published.enabled": 1})
+    published_config = (published_services or {}).get("published") or {}
+    services_enabled = published_config.get("enabled", True) and published_config.get("show_in_navigation", True)
+    nav = s.get("nav", {})
+    visibility = {**nav.get("visibility", {}), "services_pricing": services_enabled and nav.get("visibility", {}).get("services_pricing", True)}
     # Owner-only alert config is private: strip it from the public payload.
-    return {**s, "contact": {**s.get("contact", {}), "alert_email": "", "alerts_enabled": False, "followup_reminders": False}}
+    return {
+        **s,
+        "nav": {**nav, "visibility": visibility},
+        "contact": {**s.get("contact", {}), "alert_email": "", "alerts_enabled": False, "followup_reminders": False},
+    }
 
 
 @admin_router.get("/settings", response_model=Settings)
@@ -186,7 +195,7 @@ async def save_settings(body: Settings):
 async def backup():
     """Full JSON export of website content (media files themselves live in persistent object storage)."""
     out = {"exported_at": now_iso()}
-    for coll in ["projects", "films", "film_categories", "solutions", "case_studies", "pages", "settings", "enquiries", "media"]:
+    for coll in ["projects", "films", "film_categories", "solutions", "case_studies", "pages", "settings", "enquiries", "media", "services_pricing"]:
         out[coll] = await db[coll].find({}, {"_id": 0}).to_list(10000)
     return out
 

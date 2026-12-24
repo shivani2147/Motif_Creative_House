@@ -45,6 +45,22 @@ INDEXES: dict[str, list[IndexModel]] = {
                     IndexModel([("stage", ASCENDING), ("updated_at", DESCENDING)], name="stage_updated"),
                     IndexModel([("enquiry_id", ASCENDING)], name="enquiry_id"),
                     IndexModel([("next_follow_up", ASCENDING)], name="follow_up")],
+    "templates": [IndexModel([("kind", ASCENDING)], name="kind", unique=True)],
+    "saved_documents": [IndexModel([("id", ASCENDING)], name="id", unique=True),
+                        IndexModel([("created_at", DESCENDING)], name="created")],
+    "services_pricing": [IndexModel([("key", ASCENDING)], name="key", unique=True)],
+    "proposal_quotation_settings": [
+        IndexModel([("key", ASCENDING)], name="key", unique=True),
+    ],
+    "proposal_quotation_documents": [
+        IndexModel([("id", ASCENDING)], name="id", unique=True),
+        IndexModel(
+            [("kind", ASCENDING), ("document_number", ASCENDING)],
+            name="kind_document_number",
+            unique=True,
+        ),
+        IndexModel([("created_at", DESCENDING)], name="created"),
+    ],
 }
 
 

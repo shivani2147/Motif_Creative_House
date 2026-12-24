@@ -40,6 +40,7 @@ function useNavItems(s?: Settings) {
     { key: "ai_films", to: "/ai-films", label: n?.ai_films || "AI Films", id: "ai-films" },
     { key: "digital_solutions", to: "/digital-solutions", label: n?.digital_solutions || "Digital Solutions", id: "digital-solutions" },
     { key: "case_studies", to: "/case-studies", label: n?.case_studies || "Case Studies", id: "case-studies" },
+    { key: "services_pricing", to: "/services-pricing", label: n?.services_pricing || "Services & Pricing", id: "services-pricing" },
     { key: "about", to: "/about", label: n?.about || "About", id: "about" },
   ];
   return items.filter(({ key }) => n?.visibility?.[key] !== false);

@@ -1,11 +1,10 @@
-import asyncio
 import logging
 import os
 import re
 import time
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 
 from emailer import enquiry_alert_html, send_email
 from lib.auth import now_iso, require_admin
@@ -25,7 +24,7 @@ _RATE: dict[str, list[float]] = {}
 
 
 @public_router.post("/enquiries", response_model=EnquiryAck)
-async def submit_enquiry(body: EnquiryIn, request: Request):
+async def submit_enquiry(body: EnquiryIn, request: Request, background_tasks: BackgroundTasks):
     settings = await load_settings()
     contact = settings.get("contact", {})
     if not contact.get("form_enabled", True):
@@ -44,13 +43,8 @@ async def submit_enquiry(body: EnquiryIn, request: Request):
     await db.enquiries.insert_one(doc.copy())
     await log_activity("New enquiry received", body.full_name)
     if contact.get("alerts_enabled", True) and contact.get("alert_email"):
-        task = asyncio.create_task(_send_alert(doc, contact["alert_email"], _admin_url(request, doc["id"])))
-        _TASKS.add(task)
-        task.add_done_callback(_TASKS.discard)
+        background_tasks.add_task(_send_alert, doc, contact["alert_email"], _admin_url(request, doc["id"]))
     return EnquiryAck(ok=True, message=message)
-
-
-_TASKS: set[asyncio.Task] = set()
 
 
 def _admin_url(request: Request, eid: str) -> str:
@@ -77,7 +71,10 @@ async def list_enquiries(q: str = "", status: str = ""):
         query["status"] = status
     if q:
         rx = {"$regex": re.escape(q[:100]), "$options": "i"}
-        query["$or"] = [{"full_name": rx}, {"company": rx}, {"email": rx}, {"description": rx}, {"service": rx}]
+        query["$or"] = [
+            {"full_name": rx}, {"company": rx}, {"email": rx}, {"description": rx},
+            {"service": rx}, {"selected_package": rx},
+        ]
     return await db.enquiries.find(query, {"_id": 0}).sort("created_at", -1).to_list(2000)
 
 

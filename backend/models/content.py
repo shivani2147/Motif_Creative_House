@@ -168,6 +168,7 @@ class NavVisibility(BaseModel):
     ai_films: bool = True
     digital_solutions: bool = True
     case_studies: bool = True
+    services_pricing: bool = True
     about: bool = True
     contact: bool = True
 
@@ -178,6 +179,7 @@ class NavLabels(BaseModel):
     ai_films: str = "AI Films"
     digital_solutions: str = "Digital Solutions"
     case_studies: str = "Case Studies"
+    services_pricing: str = "Services & Pricing"
     about: str = "About"
     contact: str = "Contact"
     visibility: NavVisibility = NavVisibility()
@@ -211,8 +213,9 @@ class EnquiryIn(BaseModel):
     company: str = Field(default="", max_length=160)
     email: EmailStr
     phone: str = Field(default="", max_length=40)
-    service: str = Field(default="", max_length=100)
-    budget: str = Field(default="", max_length=100)
+    service: str = Field(default="", max_length=160)
+    selected_package: str = Field(default="", max_length=160)
+    budget: str = Field(default="", max_length=500)
     description: str = Field(min_length=5, max_length=5000)
     timeline: str = Field(default="", max_length=100)
     website: str = Field(default="", max_length=200)  # honeypot: humans leave it blank
@@ -225,6 +228,7 @@ class Enquiry(BaseModel):
     email: str
     phone: str = ""
     service: str = ""
+    selected_package: str = ""
     budget: str = ""
     description: str
     timeline: str = ""

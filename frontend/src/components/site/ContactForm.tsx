@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { CalendarDays, CheckCircle2, Mail, MessageCircle } from "lucide-react";
 import { SiInstagram } from "@icons-pack/react-simple-icons";
@@ -12,7 +13,7 @@ import { errorMessage, useSettings } from "@/lib/hooks";
 import type { EnquiryAck, EnquiryIn } from "@/lib/types";
 import { btnPrimary, RichText } from "./primitives";
 
-const EMPTY: EnquiryIn = { full_name: "", company: "", email: "", phone: "", service: "", budget: "", description: "", timeline: "", website: "" };
+const EMPTY: EnquiryIn = { full_name: "", company: "", email: "", phone: "", service: "", selected_package: "", budget: "", description: "", timeline: "", website: "" };
 
 function waLink(num: string) {
   const digits = num.replace(/[^\d]/g, "");
@@ -43,8 +44,14 @@ function PickField({ id, label, value, options, onChange }: { id: string; label:
 
 export default function ContactForm() {
   const { data: s } = useSettings();
+  const [searchParams] = useSearchParams();
   const c = s?.contact;
-  const [form, setForm] = useState<EnquiryIn>(EMPTY);
+  const [form, setForm] = useState<EnquiryIn>(() => ({
+    ...EMPTY,
+    service: searchParams.get("service") ?? "",
+    selected_package: searchParams.get("package") ?? "",
+    budget: searchParams.get("budget") ?? "",
+  }));
   const [done, setDone] = useState<string | null>(null);
   const set = (k: keyof EnquiryIn) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
   const submit = useMutation({
@@ -101,10 +108,14 @@ export default function ContactForm() {
               <Label htmlFor="phone" className={labelCls}>Phone Number</Label>
               <Input id="phone" type="tel" value={form.phone} onChange={(e) => set("phone")(e.target.value)} className={inputCls} data-testid="enquiry-phone-input" />
             </div>
-            <PickField id="service" label="Service Required" value={form.service} options={c?.services ?? []} onChange={set("service")} />
-            <PickField id="budget" label="Estimated Budget" value={form.budget} options={c?.budgets ?? []} onChange={set("budget")} />
+            <PickField id="service" label="Service Required" value={form.service} options={[...new Set([...(c?.services ?? []), form.service].filter(Boolean))]} onChange={set("service")} />
+            <PickField id="budget" label="Estimated Budget" value={form.budget} options={[...new Set([...(c?.budgets ?? []), form.budget].filter(Boolean))]} onChange={set("budget")} />
             <div className="sm:col-span-2">
               <PickField id="timeline" label="Expected Timeline" value={form.timeline} options={c?.timelines ?? []} onChange={set("timeline")} />
+            </div>
+            <div className="space-y-2 sm:col-span-2">
+              <Label htmlFor="selected_package" className={labelCls}>Selected Package</Label>
+              <Input id="selected_package" value={form.selected_package} onChange={(e) => set("selected_package")(e.target.value)} className={inputCls} data-testid="enquiry-package-input" />
             </div>
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="description" className={labelCls}>Project Description *</Label>

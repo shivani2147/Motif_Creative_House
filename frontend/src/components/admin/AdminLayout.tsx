@@ -3,7 +3,7 @@ import { Link, Navigate, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
   Clapperboard, ExternalLink, FileText, FolderKanban, House, Images, Inbox, KeyRound, LayoutDashboard, LogOut, Menu,
-  MonitorSmartphone, Settings as SettingsIcon, Contact, UserRound, Users,
+  MonitorSmartphone, Settings as SettingsIcon, Contact, UserRound, Users, Tags,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Toaster } from "@/components/ui/sonner";
@@ -23,6 +23,8 @@ const NAV = [
   { to: "/admin/contact", label: "Contact Details", icon: Contact, id: "contact" },
   { to: "/admin/enquiries", label: "Enquiries", icon: Inbox, id: "enquiries" },
   { to: "/admin/crm", label: "CRM", icon: Users, id: "crm" },
+  { to: "/admin/proposal-quotation-management", label: "Proposal & Quotation Management", icon: FileText, id: "proposal-quotation-management" },
+  { to: "/admin/services-pricing", label: "Services & Pricing", icon: Tags, id: "services-pricing" },
   { to: "/admin/media", label: "Media Library", icon: Images, id: "media" },
   { to: "/admin/settings", label: "Website Settings", icon: SettingsIcon, id: "settings" },
   { to: "/admin/account", label: "Admin Account", icon: KeyRound, id: "account" },

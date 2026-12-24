@@ -46,6 +46,28 @@ async def scan_usage() -> dict[str, list[dict]]:
     if settings:
         for mid in _ids(settings):
             usage[mid].append({"where": "Website Settings", "label": "Branding / SEO", "published": True})
+    services = await db.services_pricing.find_one({"key": "main"}, {"_id": 0})
+    if services:
+        for version in ("draft", "published"):
+            config = services.get(version) or {}
+            for mid in _ids(config.get("hero_image_url", "")):
+                usage[mid].append({
+                    "where": "Services & Pricing",
+                    "label": "Page hero",
+                    "published": version == "published" and bool(config.get("enabled")),
+                })
+            for category in config.get("categories", []):
+                is_public = (
+                    version == "published"
+                    and bool(config.get("enabled"))
+                    and bool(category.get("published"))
+                )
+                for mid in _ids(category):
+                    usage[mid].append({
+                        "where": "Services & Pricing",
+                        "label": category.get("name", ""),
+                        "published": is_public,
+                    })
     return usage
 
 

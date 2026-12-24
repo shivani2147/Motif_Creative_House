@@ -57,6 +57,7 @@ const NAV_ITEMS: { key: keyof NavVisibility; label: string }[] = [
   { key: "ai_films", label: "AI Films" },
   { key: "digital_solutions", label: "Digital Solutions" },
   { key: "case_studies", label: "Case Studies" },
+  { key: "services_pricing", label: "Services & Pricing" },
   { key: "about", label: "About" },
   { key: "contact", label: "Contact / Start a Project" },
 ];
@@ -67,6 +68,7 @@ const DEFAULT_NAV_VISIBILITY: NavVisibility = {
   ai_films: true,
   digital_solutions: true,
   case_studies: true,
+  services_pricing: true,
   about: true,
   contact: true,
 };
@@ -349,6 +351,7 @@ export function AdminAccount() {
           </form>
         </Card>
       </div>
+
     </div>
   );
 }

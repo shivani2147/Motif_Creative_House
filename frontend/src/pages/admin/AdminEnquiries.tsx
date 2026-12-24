@@ -82,7 +82,7 @@ export default function AdminEnquiries() {
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone" />
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, company, email or message" className="pl-9" data-testid="enquiries-search-input" />
+          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, company, email, service, package or message" className="pl-9" data-testid="enquiries-search-input" />
         </div>
         <Select value={status} onValueChange={setStatus}>
           <SelectTrigger className="sm:w-48" data-testid="enquiries-status-filter">
@@ -108,7 +108,7 @@ export default function AdminEnquiries() {
                 {e.company && <span className="font-normal text-stone"> · {e.company}</span>}
               </p>
               <p className="mt-0.5 truncate text-xs text-stone">
-                {e.service || "General"} · {e.budget || "Budget n/a"} · {when(e.created_at)}
+                {[e.service || "General", e.selected_package, e.budget || "Budget n/a", when(e.created_at)].filter(Boolean).join(" · ")}
               </p>
             </div>
             <span className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${STATUS_STYLE[e.status]}`}>{e.status}</span>
@@ -137,7 +137,7 @@ export default function AdminEnquiries() {
                   )}
                 </div>
                 <dl className="grid grid-cols-2 gap-4 text-sm">
-                  {[["Company", active.company], ["Service", active.service], ["Budget", active.budget], ["Timeline", active.timeline]].map(([k, v]) => (
+                  {[["Company", active.company], ["Service", active.service], ["Selected package", active.selected_package], ["Budget", active.budget], ["Timeline", active.timeline]].map(([k, v]) => (
                     <div key={k}>
                       <dt className="text-xs text-stone">{k}</dt>
                       <dd className="mt-0.5">{v || "—"}</dd>
